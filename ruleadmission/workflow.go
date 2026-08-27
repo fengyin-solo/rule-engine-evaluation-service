@@ -5,7 +5,7 @@ import "ruleengine/rulefilter"
 type Coordinator struct { gate rulefilter.Gate; labels map[string]string }
 
 func NewCoordinator(enabled bool) *Coordinator {
-    return &Coordinator{gate: rulefilter.NewGate(enabled)}
+    return &Coordinator{gate: rulefilter.NewGate(enabled), labels: make(map[string]string)}
 }
 
 func (c *Coordinator) Apply(key string) error {
