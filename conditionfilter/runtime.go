@@ -3,10 +3,17 @@ package conditionfilter
 import "errors"
 
 type Gate interface { Allow(string) error }
+
+// defaultGate is the no-op checker used when blocking is disabled.
+// It must never be nil: it accepts empty, ordinary, and blocked names alike.
+type defaultGate struct{}
+
+func (defaultGate) Allow(string) error { return nil }
+
 type ruleGate struct { blocked string }
 
 func NewGate(enabled bool) Gate {
-    if !enabled { var gate *ruleGate; return gate }
+    if !enabled { return defaultGate{} }
     return &ruleGate{blocked: "blocked"}
 }
 
