@@ -12,7 +12,8 @@ func (b *Batch) Process(outcomes []error) (int, error) {
         session, err := b.pool.Acquire()
         if err != nil { return succeeded, err }
         success := outcome == nil
-        defer session.Close(success)
+        // 归档会话应及时归还：在循环内立即关闭，避免随批次规模累积导致容量耗尽。
+        session.Close(success)
         if success { succeeded++ }
     }
     return succeeded, nil

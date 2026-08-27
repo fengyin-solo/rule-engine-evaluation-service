@@ -18,7 +18,10 @@ func (p *Pool) Acquire() (*Session, error) {
 func (s *Session) Close(success bool) {
     if s.closed { return }
     s.closed = true
-    s.pool.committed++
+    // 仅成功归档的版本计入提交；被拒绝的版本只归还会话，不计入提交。
+    if success {
+        s.pool.committed++
+    }
     s.pool.open--
 }
 
