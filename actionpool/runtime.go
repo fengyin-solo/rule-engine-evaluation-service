@@ -18,8 +18,11 @@ func (p *Pool) Acquire() (*Session, error) {
 func (s *Session) Close(success bool) {
     if s.closed { return }
     s.closed = true
-    s.pool.committed++
     s.pool.open--
+    // 只有成功的会话才计入 committed；失败会话仅释放占用的容量。
+    if success {
+        s.pool.committed++
+    }
 }
 
 func (p *Pool) Open() int { return p.open }
