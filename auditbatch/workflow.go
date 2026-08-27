@@ -12,7 +12,10 @@ func (b *Batch) Process(outcomes []error) (int, error) {
         session, err := b.pool.Acquire()
         if err != nil { return succeeded, err }
         success := outcome == nil
-        defer session.Close(success)
+        // Release immediately rather than via defer: a loop-scoped defer holds
+        // every session open until Process returns, exhausting the pool so
+        // later outcomes never acquire a slot.
+        session.Close(success)
         if success { succeeded++ }
     }
     return succeeded, nil
