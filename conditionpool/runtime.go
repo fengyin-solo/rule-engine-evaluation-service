@@ -18,7 +18,11 @@ func (p *Pool) Acquire() (*Session, error) {
 func (s *Session) Close(success bool) {
     if s.closed { return }
     s.closed = true
-    s.pool.committed++
+    // 只有成功的条件才计入提交数；失败项不得提交。
+    if success {
+        s.pool.committed++
+    }
+    // 无论成败，单个条件结束即归还资源。
     s.pool.open--
 }
 
