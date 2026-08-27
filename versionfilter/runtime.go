@@ -6,7 +6,7 @@ type Gate interface { Allow(string) error }
 type ruleGate struct { blocked string }
 
 func NewGate(enabled bool) Gate {
-    if !enabled { var gate *ruleGate; return gate }
+    if !enabled { return nil }
     return &ruleGate{blocked: "blocked"}
 }
 

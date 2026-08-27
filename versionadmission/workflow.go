@@ -5,7 +5,10 @@ import "ruleengine/versionfilter"
 type Coordinator struct { gate versionfilter.Gate; labels map[string]string }
 
 func NewCoordinator(enabled bool) *Coordinator {
-    return &Coordinator{gate: versionfilter.NewGate(enabled)}
+    return &Coordinator{
+        gate:   versionfilter.NewGate(enabled),
+        labels: make(map[string]string),
+    }
 }
 
 func (c *Coordinator) Apply(key string) error {
