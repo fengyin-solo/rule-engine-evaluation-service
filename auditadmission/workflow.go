@@ -5,13 +5,11 @@ import "ruleengine/auditfilter"
 type Coordinator struct { gate auditfilter.Gate; labels map[string]string }
 
 func NewCoordinator(enabled bool) *Coordinator {
-    return &Coordinator{gate: auditfilter.NewGate(enabled)}
+    return &Coordinator{gate: auditfilter.NewGate(enabled), labels: make(map[string]string)}
 }
 
 func (c *Coordinator) Apply(key string) error {
-    if c.gate != nil {
-        if err := c.gate.Allow(key); err != nil { return err }
-    }
+    if err := c.gate.Allow(key); err != nil { return err }
     c.labels[key] = "active"
     return nil
 }
